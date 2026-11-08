@@ -65,5 +65,20 @@ struct LockScreenBanner: View {
         }
         .frame(maxWidth: .infinity)
         .padding(14)
+        .overlay(alignment: .topTrailing) { tuck }
+    }
+
+    /// 收起: ends the card and the island until she next opens the App and leaves it (iOS 17+).
+    @ViewBuilder private var tuck: some View {
+        if #available(iOS 17.0, *) {
+            Button(intent: TuckIslandIntent()) {
+                Image(systemName: "chevron.down")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.white.opacity(0.55))
+                    .frame(width: 28, height: 28)
+            }
+            .buttonStyle(.plain)
+            .padding(4)
+        }
     }
 }

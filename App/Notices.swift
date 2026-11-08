@@ -11,6 +11,10 @@ final class Notices: NSObject, UNUserNotificationCenterDelegate {
 
     private static let askedKey = "notifications.asked.v1"
     private static let toldKey = "notifications.told.v1"
+    private static let unseenKey = "notifications.unseen.v1"
+
+    /// Banners posted since the App was last opened — this, not the server's list length, is the badge.
+    private var unseen: Int = UserDefaults.standard.integer(forKey: Notices.unseenKey)
 
     /// Ids already turned into a notification (or seen in the App); nil until the first poll answered.
     private var told: [String]? = UserDefaults.standard.stringArray(forKey: Notices.toldKey)
@@ -28,6 +32,8 @@ final class Notices: NSObject, UNUserNotificationCenterDelegate {
     }
 
     func clearBadge() {
+        unseen = 0
+        UserDefaults.standard.set(0, forKey: Self.unseenKey)
         if #available(iOS 17.0, *) {
             UNUserNotificationCenter.current().setBadgeCount(0) { _ in }
         } else {
@@ -52,7 +58,11 @@ final class Notices: NSObject, UNUserNotificationCenterDelegate {
         for item in items where !known.contains(item.id) {
             known.append(item.id)
             fresh.append(item)
-            if !foreground { post(item, badge: items.count) }
+            if !foreground {
+                unseen += 1
+                UserDefaults.standard.set(unseen, forKey: Self.unseenKey)
+                post(item, badge: unseen)
+            }
         }
         if known.count > 200 { known.removeFirst(known.count - 200) }
         told = known
