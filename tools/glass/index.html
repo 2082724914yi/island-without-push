@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+body{margin:0;height:100vh;overflow:hidden;font:17px -apple-system;background:repeating-linear-gradient(45deg,#e9c6cf 0 26px,#7a86b8 26px 52px,#f6e3b4 52px 78px)}
+.g{position:absolute;display:grid;place-items:center;border-radius:99px;color:#222}
+.row{position:absolute;left:0;right:0;height:60px}
+.tag{position:absolute;left:12px;font:12px monospace;background:#fff}
+#out{position:absolute;left:8px;right:8px;bottom:30px;font:11px monospace;background:#fff;white-space:pre-wrap}
+textarea{border:0;background:none;font:16px -apple-system;width:90%;height:24px}
+.menu{position:absolute;left:30px;top:30px;width:90px;height:50px;background:#c33;color:#fff;z-index:5}
+</style><body><div id=out></div><script>
+const V=['-apple-system-glass-material-clear','-apple-system-glass-material','-apple-system-blur-material-thin'];
+V.forEach((v,i)=>{const y=80+i*200,r=document.createElement('div');r.className='row';r.style.top=y+'px';
+ r.innerHTML=`<div class=tag style="top:-18px">${v}</div><div class=g style="left:14px;top:6px;width:44px;height:44px">‹</div><div class=g style="left:140px;top:6px;width:110px;height:44px">衍</div><div class=g style="right:66px;top:6px;width:44px;height:44px">☑</div><div class=g style="right:14px;top:6px;width:44px;height:44px">◔</div><div class=g style="left:14px;right:14px;top:70px;height:70px;border-radius:26px"><textarea>输入框里的字 sharp?</textarea></div>${i?'':'<div class=menu>menu</div>'}`;
+ document.body.append(r);r.querySelectorAll('.g').forEach(e=>e.style.setProperty('-apple-visual-effect',v))});
+const res=V.map(v=>v+' = '+CSS.supports('-apple-visual-effect',v)).join('\n')+'\n'+navigator.userAgent;
+out.textContent=res;setTimeout(()=>fetch('/report?'+encodeURIComponent(res)),2500);
+</script>

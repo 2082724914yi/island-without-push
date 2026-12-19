@@ -15,6 +15,8 @@ jobs:
     runs-on: macos-15-intel
     permissions:
       contents: read
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
@@ -70,3 +72,22 @@ jobs:
           name: IslandDemo-unsigned
           path: build/IslandDemo-unsigned.ipa
           if-no-files-found: error
+
+  glass:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - name: Build for the simulator and screenshot the glass test page
+        run: tools/glass_check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glass-check
+          path: build/glass

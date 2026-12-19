@@ -77,6 +77,11 @@ struct ChatWebView: UIViewRepresentable {
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
         config.applicationNameForUserAgent = "XiaoyanShell/1"
+        // Lets the page use Apple's own materials through `-apple-visual-effect`. The switch is private,
+        // so ask first; without it the page keeps its CSS glass.
+        if config.preferences.responds(to: NSSelectorFromString("_setUseSystemAppearance:")) {
+            config.preferences.setValue(true, forKey: "useSystemAppearance")
+        }
         let web = ChatWKWebView(frame: .zero, configuration: config)
         web.hideKeyboardBar()
         web.navigationDelegate = context.coordinator
