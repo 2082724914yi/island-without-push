@@ -81,6 +81,20 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
+  KeyboardUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources:
+      - path: UITests
+    dependencies:
+      - target: IslandDemo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xiaoyi.island.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: IslandDemo
+
 schemes:
   IslandDemo:
     build:
@@ -88,5 +102,8 @@ schemes:
         IslandDemo: all
     run:
       config: Debug
+    test:
+      config: Debug
+      targets: [KeyboardUITests]
     archive:
       config: Release
