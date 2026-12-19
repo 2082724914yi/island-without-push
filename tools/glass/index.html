@@ -14,15 +14,18 @@ button{border:0;padding:0;background:none;color:#fff}svg{fill:none;stroke:curren
 </style><style>/* APPLE_GLASS_V2（12.19）：玻璃垫在 ::before 上，不直接贴按钮 —— 直接贴时她手机上按钮被压扁、图标偏下。
    返回键 / 名字 / 清单 / Ledger / 输入框用苹果自己的液态玻璃。只有「衍」App 新壳认得 -apple-visual-effect，
    旧壳和 Safari 没有 data-apple-glass，保持磨砂。气泡和卧室（data-room）不归这里管。说明：frontend/接口/苹果液态玻璃.md */
-html[data-apple-glass]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,.topbar-center,#topbarChecklist,#topbarLedger,.composer-box){
+html[data-apple-glass]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,.topbar-center,#topbarChecklist,#topbarLedger),
+html[data-apple-glass]:not([data-room],[data-skin="petal"]) body #chat#chat#chat .composer-box{
   position:relative;isolation:isolate;
   background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   border-color:transparent!important;box-shadow:none!important}
-html[data-apple-glass]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,.topbar-center,#topbarChecklist,#topbarLedger,.composer-box)::before{
+html[data-apple-glass]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,.topbar-center,#topbarChecklist,#topbarLedger)::before,
+html[data-apple-glass]:not([data-room],[data-skin="petal"]) body #chat#chat#chat .composer-box::before{
   content:""!important;display:block!important;position:absolute;inset:-1px;z-index:-1;margin:0;border:0!important;border-radius:inherit;
   background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;pointer-events:none;
   -apple-visual-effect:-apple-system-glass-material-clear}
-html[data-apple-glass]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,.topbar-center,#topbarChecklist,#topbarLedger,.composer-box)>.lg-c{display:none!important}
+html[data-apple-glass]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,.topbar-center,#topbarChecklist,#topbarLedger)>.lg-c,
+html[data-apple-glass]:not([data-room],[data-skin="petal"]) body #chat#chat#chat .composer-box>.lg-c{display:none!important}
 
 /* CHAT_SPLIT_V1（12.19 她给的参考图）：花瓣皮肤的聊天页。☰ 换成 ‹（点了还是开侧边栏），顶上三颗 34 正圆；
    ＋ 和表情拆成左边两颗 36 正圆，输入框自己一条、高 36，发送键留在输入框里 */
@@ -49,7 +52,7 @@ html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#attachButton,
 html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#attachButton,#stickerBtn)::after{content:"";position:absolute;inset:-5px}
 html[data-skin="petal"]:not([data-room]) body #chat#chat#chat .composer-input-row{
   grid-column:3;order:3;display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:end;gap:4px;min-width:0;min-height:36px;padding:0 0 0 11px;border-radius:18px!important}
-html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #input{grid-column:1;order:0;min-height:34px;padding:6px 3px}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #input{box-sizing:border-box;grid-column:1;order:0;min-height:34px;padding:6px 3px}
 html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #input:placeholder-shown{height:34px!important}
 html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #send{grid-column:2;order:1;align-self:end;width:34px;height:34px;min-width:34px;min-height:34px}
 html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #send svg{width:28px!important;height:28px!important;padding:7px}
