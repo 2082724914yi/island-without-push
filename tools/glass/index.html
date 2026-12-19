@@ -1,17 +1,69 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html data-skin="petal" data-petal-tone="dark"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-body{margin:0;height:100vh;overflow:hidden;font:17px -apple-system;background:repeating-linear-gradient(45deg,#e9c6cf 0 26px,#7a86b8 26px 52px,#f6e3b4 52px 78px)}
-.g{position:absolute;display:grid;place-items:center;border-radius:99px;color:#222}
-.row{position:absolute;left:0;right:0;height:60px}
-.tag{position:absolute;left:12px;font:12px monospace;background:#fff}
-#out{position:absolute;left:8px;right:8px;bottom:30px;font:11px monospace;background:#fff;white-space:pre-wrap}
-textarea{border:0;background:none;font:16px -apple-system;width:90%;height:24px}
-.menu{position:absolute;left:30px;top:30px;width:90px;height:50px;background:#c33;color:#fff;z-index:5}
-</style><body><div id=out></div><script>
-const V=['-apple-system-glass-material-clear','-apple-system-glass-material','-apple-system-blur-material-thin'];
-V.forEach((v,i)=>{const y=80+i*200,r=document.createElement('div');r.className='row';r.style.top=y+'px';
- r.innerHTML=`<div class=tag style="top:-18px">${v}</div><div class=g style="left:14px;top:6px;width:44px;height:44px">‹</div><div class=g style="left:140px;top:6px;width:110px;height:44px">衍</div><div class=g style="right:66px;top:6px;width:44px;height:44px">☑</div><div class=g style="right:14px;top:6px;width:44px;height:44px">◔</div><div class=g style="left:14px;right:14px;top:70px;height:70px;border-radius:26px"><textarea>输入框里的字 sharp?</textarea></div>${i?'':'<div class=menu>menu</div>'}`;
- document.body.append(r);r.querySelectorAll('.g').forEach(e=>e.style.setProperty('-apple-visual-effect',v))});
-const res=V.map(v=>v+' = '+CSS.supports('-apple-visual-effect',v)).join('\n')+'\n'+navigator.userAgent;
-out.textContent=res;setTimeout(()=>fetch('/report?'+encodeURIComponent(res)),2500);
+body{margin:0;height:100vh;overflow:hidden;font:16px -apple-system;background:repeating-linear-gradient(45deg,#222 0 26px,#1677ff 26px 40px,#000 40px 78px);color:#fff}
+#chat{--composer-rim:#fff3;--composer-glass:#0008}
+button{border:0;padding:0;background:none;color:#fff}svg{fill:none;stroke:currentColor;stroke-width:2}textarea{border:0;background:none;color:#fff;font:16px/22px -apple-system;resize:none;outline:0}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:25;height:calc(env(safe-area-inset-top) + 52px);padding:env(safe-area-inset-top) 14px 0;box-sizing:border-box;display:flex;align-items:center;gap:4px}
+.topbar::before{content:"";position:absolute;inset:0;z-index:-1;background:#0007;-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000,transparent)}
+.topbar>*{translate:0 -4px}.topbar-center{display:flex;flex-direction:column;align-items:center;padding:4px 12px;border:1px solid #fff3}
+.topbar-right-group{margin-left:auto;display:flex}
+.composer-wrap{position:fixed;left:0;right:0;bottom:34px;padding:0 16px}.composer,.composer-tools{display:contents}.hidden{display:none!important}#send svg{background:#1677ff;border-radius:50%;box-sizing:border-box}
+.old{position:absolute;top:300px;left:14px;display:flex;gap:8px}.old button{position:relative;isolation:isolate;width:36px;height:36px;border:1px solid transparent;border-radius:50%;display:grid;place-items:center;-apple-visual-effect:-apple-system-glass-material-clear}
+.old button::after{content:"";position:absolute;inset:-3px}.old svg{width:17px;height:17px}.old .t{translate:0 -4px}
+#out{position:absolute;top:400px;left:8px;right:8px;font:10px monospace;background:#fff;color:#000;white-space:pre-wrap}
+</style><style>/* APPLE_GLASS_V2（12.19）：玻璃垫在 ::before 上，不直接贴按钮 —— 直接贴时她手机上按钮被压扁、图标偏下。
+   返回键 / 名字 / 清单 / Ledger / 输入框用苹果自己的液态玻璃。只有「衍」App 新壳认得 -apple-visual-effect，
+   旧壳和 Safari 没有 data-apple-glass，保持磨砂。气泡和卧室（data-room）不归这里管。说明：frontend/接口/苹果液态玻璃.md */
+html[data-apple-glass]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,.topbar-center,#topbarChecklist,#topbarLedger,.composer-box){
+  position:relative;isolation:isolate;
+  background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border-color:transparent!important;box-shadow:none!important}
+html[data-apple-glass]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,.topbar-center,#topbarChecklist,#topbarLedger,.composer-box)::before{
+  content:""!important;display:block!important;position:absolute;inset:-1px;z-index:-1;margin:0;border:0!important;border-radius:inherit;
+  background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;pointer-events:none;
+  -apple-visual-effect:-apple-system-glass-material-clear}
+html[data-apple-glass]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,.topbar-center,#topbarChecklist,#topbarLedger,.composer-box)>.lg-c{display:none!important}
+
+/* CHAT_SPLIT_V1（12.19 她给的参考图）：花瓣皮肤的聊天页。☰ 换成 ‹（点了还是开侧边栏），顶上三颗 34 正圆；
+   ＋ 和表情拆成左边两颗 36 正圆，输入框自己一条、高 36，发送键留在输入框里 */
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #topbarHamburger .menu-ico{display:none}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #topbarHamburger .room-back-ico{display:block;width:21px;height:21px;stroke-width:2.2}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,#topbarChecklist,#topbarLedger){
+  position:relative;box-sizing:border-box;display:grid;place-items:center;place-content:center;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;margin:3px;border-radius:50%!important}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#topbarChecklist,#topbarLedger) svg{display:block;width:18px;height:18px;margin:0}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat .topbar-center{box-sizing:border-box;min-height:34px;justify-content:center;border-radius:17px}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#topbarHamburger,#topbarChecklist,#topbarLedger)::after{content:"";position:absolute;inset:-6px}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat .composer-box{
+  display:grid;grid-template-columns:36px 36px minmax(0,1fr);column-gap:8px;align-items:end;min-height:36px;padding:0;overflow:visible;
+  background:none!important;border:0!important;border-radius:18px!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat .composer-box::before{content:none!important}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat .composer-box>.lg-c{display:none!important}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#attachButton,#stickerBtn,.composer-input-row,#quoteBar:not(.hidden),#editBanner:not(.hidden)){
+  position:relative;isolation:isolate;box-sizing:border-box;border:1px solid var(--composer-rim)!important;background:var(--composer-glass)!important;
+  -webkit-backdrop-filter:blur(17px) saturate(1.15)!important;backdrop-filter:blur(17px) saturate(1.15)!important;box-shadow:0 4px 14px #44344312!important}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#attachButton,#stickerBtn){
+  display:grid;place-items:center;place-content:center;order:1;width:36px;height:36px;min-width:36px;min-height:36px;margin:0;padding:0;border-radius:50%!important}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #attachButton{grid-column:1}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #stickerBtn{grid-column:2;order:2}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#attachButton,#stickerBtn) svg{display:block;width:21px;height:21px;margin:0}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#attachButton,#stickerBtn)::after{content:"";position:absolute;inset:-5px}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat .composer-input-row{
+  grid-column:3;order:3;display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:end;gap:4px;min-width:0;min-height:36px;padding:0 0 0 11px;border-radius:18px!important}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #input{grid-column:1;order:0;min-height:34px;padding:6px 3px}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #input:placeholder-shown{height:34px!important}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #send{grid-column:2;order:1;align-self:end;width:34px;height:34px;min-width:34px;min-height:34px}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #send svg{width:28px!important;height:28px!important;padding:7px}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#quoteBar,#editBanner):not(.hidden){margin-bottom:8px;border-radius:18px}
+html[data-skin="petal"]:not([data-room]) body #chat#chat#chat #attachmentPreview:not(.hidden){margin-bottom:8px}
+html[data-apple-glass][data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#attachButton,#stickerBtn,.composer-input-row){
+  border-color:transparent!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html[data-apple-glass][data-skin="petal"]:not([data-room]) body #chat#chat#chat :is(#attachButton,#stickerBtn,.composer-input-row)::before{
+  content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none;-apple-visual-effect:-apple-system-glass-material-clear}
+</style><body>
+<main id=chat><header class=topbar><button id=topbarHamburger><svg class=room-back-ico viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class=topbar-center>A</div><div class=topbar-right-group><button id=topbarChecklist><svg viewBox="0 0 24 24"><rect x=5 y=4 width=14 height=16 /></svg></button><button id=topbarLedger><svg viewBox="0 0 24 24"><circle cx=12 cy=12 r=8 /></svg></button></div></header>
+<div class=old><button><svg viewBox="0 0 24 24"><circle cx=12 cy=12 r=8 /></svg></button><button class=t><svg viewBox="0 0 24 24"><circle cx=12 cy=12 r=8 /></svg></button></div>
+<div class=composer-wrap><div class=composer-box><div class=composer><div class=composer-input-row><textarea id=input rows=1 placeholder="say something"></textarea><button id=send><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div></div><div class=composer-tools><button id=attachButton><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id=stickerBtn><svg viewBox="0 0 24 24"><circle cx=12 cy=12 r=9 /></svg></button></div></div></div></main><div id=out></div><script>
+if(CSS.supports('-apple-visual-effect','-apple-system-glass-material-clear'))document.documentElement.setAttribute('data-apple-glass','');
+out.textContent=[...document.querySelectorAll('button,.topbar-center,.composer-input-row')].map(e=>{const r=e.getBoundingClientRect();return (e.id||e.className)+' '+[r.x,r.y,r.width,r.height].join(' ')}).join('\n');
+setTimeout(()=>fetch('/report?'+encodeURIComponent(out.textContent)),2500);
 </script>
